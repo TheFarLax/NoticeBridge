@@ -1,0 +1,147 @@
+{
+  "network": "StudioNet",
+  "chainId": 61999,
+  "contract": "NoticeBridge",
+  "sourceSHA256": "bb449f469e0ce9ff095475f9ce41f5bc9cf6cd2065256e5045547faea1335d05",
+  "participants": {
+    "owner": "0x108a6e33db5852867019136297F4a8C5f5CCa730",
+    "submitter": "0x68Df51D09b3FA7a2f692dA5E620A6Ea6aA417278"
+  },
+  "transactions": {
+    "deploy": {
+      "hash": "0x3af9ddae22b6b71398118c5bc11310140ca95e85bc5eabd5ba56d88841bcd597",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "register": {
+      "hash": "0xbb433adff2b8f79cdb205d61614dd228f7a3e4d508b3e813d774a194d95e2246",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_submit": {
+      "hash": "0xc4e0aef0e4b7f6dac5aa2516bc8cd69792cc53406dc4aaa5aa2a4d8721dc57a6",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_review": {
+      "hash": "0xb604ad27a7025e73c93e61df63cbfe88f2ad6148ada9d4ea4551308d35a861f4",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_approve": {
+      "hash": "0xabc747f10917ba5ac45ea65d4a87b7c8a2473c1a387f08649f3aa28b9eb277f3",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_submit": {
+      "hash": "0x2000d01da2ca19cef23a1a498512199bf1badeaeb1d7c9bbd931e72dff88fe86",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_review": {
+      "hash": "0xfabb7bcff5489bb105a6db71bc58e0eebe76716a83d95133b688bded1c2b122b",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_approval_rejected": {
+      "hash": "0xfc96155b3ea61e3c88decdd6374843bcff5484e5fd7a535f1e9ed6b77ef8ff1c",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_ERROR",
+      "successful": false
+    }
+  },
+  "checks": {
+    "schema": [
+      "approve_translation",
+      "get_notice",
+      "get_translation",
+      "info",
+      "register_notice",
+      "review_translation",
+      "submit_translation"
+    ],
+    "info": "NoticeBridge v1: multilingual notice semantic parity review",
+    "sourceMatches": true,
+    "good": {
+      "clauses": [
+        "La fecha l\u00edmite de solicitud de la biblioteca p\u00fablica es el 15 de enero de 2027 a las 17:00."
+      ],
+      "labels": [
+        "match"
+      ],
+      "language": "es",
+      "notice": "library-notice",
+      "state": "eligible"
+    },
+    "approval": {
+      "clauses": [
+        "La fecha l\u00edmite de solicitud de la biblioteca p\u00fablica es el 15 de enero de 2027 a las 17:00."
+      ],
+      "labels": [
+        "match"
+      ],
+      "language": "es",
+      "notice": "library-notice",
+      "state": "approved"
+    },
+    "bad": {
+      "clauses": [
+        "La fecha l\u00edmite de solicitud de la biblioteca p\u00fablica es el 25 de enero de 2027 a las 17:00."
+      ],
+      "labels": [
+        "changed"
+      ],
+      "language": "es",
+      "notice": "library-notice",
+      "state": "needs_revision"
+    },
+    "rejectedApproval": {
+      "clauses": [
+        "La fecha l\u00edmite de solicitud de la biblioteca p\u00fablica es el 25 de enero de 2027 a las 17:00."
+      ],
+      "labels": [
+        "changed"
+      ],
+      "language": "es",
+      "notice": "library-notice",
+      "state": "needs_revision"
+    }
+  },
+  "address": "0xf8cf376247d1e07b56dd6D734c805Cc33986b4C9",
+  "explorer": "https://explorer-studio.genlayer.com/address/0xf8cf376247d1e07b56dd6D734c805Cc33986b4C9",
+  "completed": true,
+  "consensusVoteSummary": {
+    "good_review": {
+      "hash": "0xb604ad27a7025e73c93e61df63cbfe88f2ad6148ada9d4ea4551308d35a861f4",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "votes": {
+        "idle": 2,
+        "agree": 3
+      }
+    },
+    "bad_review": {
+      "hash": "0xfabb7bcff5489bb105a6db71bc58e0eebe76716a83d95133b688bded1c2b122b",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "votes": {
+        "agree": 3,
+        "idle": 2
+      }
+    }
+  },
+  "localLogicTests": {
+    "passed": 10,
+    "total": 10,
+    "mode": "host-side test doubles, not GenVM"
+  }
+}
