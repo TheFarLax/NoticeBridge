@@ -26,3 +26,16 @@ Install Node.js 22+ and run `npm install`, then `npm run smoke`. This deploys a 
 
 ## Host-side regression checks
 Run `python tests/test_logic.py -v` (Python 3.10+). Ten tests simulate independent leader/validator results and verify authorization, immutability, disagreement, uncertainty and approval gates. These are test doubles, not GenVM execution. The separate StudioNet evidence records real network results.
+
+## Verified StudioNet results (27 December 2026)
+
+All eight transactions finalized. The expected invalid approval produced a finalized execution error and left the rejected state unchanged. Both semantic review transactions had three agree votes and two idle, and neither used leader-only execution.
+
+| Case | Final readback | Evidence |
+|---|---|---|
+| Positive review | `eligible` | [Finalized transaction](https://explorer-studio.genlayer.com/tx/0xb604ad27a7025e73c93e61df63cbfe88f2ad6148ada9d4ea4551308d35a861f4) |
+| Owner approval | `approved` | [Finalized transaction](https://explorer-studio.genlayer.com/tx/0xabc747f10917ba5ac45ea65d4a87b7c8a2473c1a387f08649f3aa28b9eb277f3) |
+| Negative review | `needs_revision` | [Finalized transaction](https://explorer-studio.genlayer.com/tx/0xfabb7bcff5489bb105a6db71bc58e0eebe76716a83d95133b688bded1c2b122b) |
+| Invalid approval | `needs_revision` | [Finalized transaction](https://explorer-studio.genlayer.com/tx/0xfc96155b3ea61e3c88decdd6374843bcff5484e5fd7a535f1e9ed6b77ef8ff1c) |
+
+Published contract source SHA-256: `bb449f469e0ce9ff095475f9ce41f5bc9cf6cd2065256e5045547faea1335d05`. The deployment transaction source and local code matched byte-for-byte.
